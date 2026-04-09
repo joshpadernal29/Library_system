@@ -27,7 +27,7 @@ include __DIR__. '../../config/db.php';
                     <?php $b = mysqli_query($conn, "SELECT * FROM books WHERE status='Available'"); while($r = mysqli_fetch_assoc($b)) echo "<option value='{$r['book_id']}'>{$r['title']}</option>"; ?>
                 </select>
             </div>
-            <div class="col-md-2"><button type="submit" name="issue_book" class="btn btn-dark w-100">Issue</button></div>
+            <div class="col-md-2"><button type="submit" name="issue_book" class="btn btn-success w-100">Issue</button></div>
         </form>
     </div>
 

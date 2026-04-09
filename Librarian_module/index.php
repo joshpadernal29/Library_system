@@ -82,9 +82,9 @@ $result = mysqli_query($conn, $query);
                                                 Edit
                                             </button>
                                             
-                                            <a href="process.php?delete=<?php echo $row['book_id']; ?>" 
+                                            <a href="../action/process.php?delete=<?php echo $row['book_id']; ?>" 
                                             class="btn btn-outline-danger btn-xs" 
-                                            onclick="return confirm('Delete this record?')">
+                                            onclick="return confirm('Delete this Book?')">
                                                 Delete
                                             </a>
                                         </div>
@@ -108,7 +108,7 @@ $result = mysqli_query($conn, $query);
                 </div>
             </div>
         </div>
-
+        <!--DISTRIBUTION CARD-->
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm rounded-3">
                 <div class="card-header bg-white py-3 border-0"><h6 class="mb-0 fw-bold">Distribution</h6></div>
@@ -129,10 +129,10 @@ $result = mysqli_query($conn, $query);
         </div>
     </div>
 </div>
-
+<!--ADD BOOK MODAL-->
 <div class="modal fade" id="addBookModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form action="process.php" method="POST" class="modal-content border-0 shadow">
+        <form action="../action/process.php" method="POST" class="modal-content border-0 shadow">
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title">Add New Book</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -168,10 +168,10 @@ $result = mysqli_query($conn, $query);
         </form>
     </div>
 </div>
-
+<!--EDIT BOOK MODAL-->
 <div class="modal fade" id="editBookModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form action="process.php" method="POST" class="modal-content border-0 shadow">
+        <form action="../action/process.php" method="POST" class="modal-content border-0 shadow">
             <div class="modal-header bg-dark text-white">
                 <h5 class="modal-title">Edit Book Info</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
