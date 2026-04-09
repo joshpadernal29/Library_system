@@ -14,7 +14,7 @@ include __DIR__. '../../config/db.php';
 <div class="container">
     <div class="card p-3 shadow-sm mb-4 border-0">
         <h5>Issue Book</h5>
-        <form action="process.php" method="POST" class="row g-2">
+        <form action="../action/process.php" method="POST" class="row g-2">
             <div class="col-md-5">
                 <select name="student_id" class="form-select" required>
                     <option value="">Select Student...</option>
@@ -37,7 +37,10 @@ include __DIR__. '../../config/db.php';
             <thead><tr><th>Borrower</th><th>Book</th><th>Borrowed On</th><th>Returned On</th><th>Action</th></tr></thead>
             <tbody>
                 <?php
-                $sql = "SELECT br.*, s.name, b.title FROM borrowings br JOIN students s ON br.student_id = s.student_id JOIN books b ON br.book_id = b.book_id ORDER BY br.borrow_id DESC";
+                $sql = "SELECT br.*, s.name, b.title FROM borrowings br 
+                JOIN students s ON br.student_id = s.student_id 
+                JOIN books b ON br.book_id = b.book_id 
+                ORDER BY br.borrow_id DESC";
                 $res = mysqli_query($conn, $sql);
                 while($row = mysqli_fetch_assoc($res)): ?>
                 <tr>
@@ -47,9 +50,9 @@ include __DIR__. '../../config/db.php';
                     <td><?php echo $row['return_date'] ?? '<span class="text-danger">Pending</span>'; ?></td>
                     <td>
                         <?php if(!$row['return_date']): ?>
-                            <a href="process.php?return_id=<?php echo $row['borrow_id']; ?>&book_id=<?php echo $row['book_id']; ?>" class="btn btn-success btn-sm">Mark Returned</a>
+                            <a href="../action/process.php?return_id=<?php echo $row['borrow_id']; ?>&book_id=<?php echo $row['book_id']; ?>" class="btn btn-success btn-sm">Mark Returned</a>
                         <?php else: ?>
-                            <button class="btn btn-sm btn-secondary" disabled>Closed</button>
+                            <button class="btn btn-sm btn-secondary" disabled>Returned</button>
                         <?php endif; ?>
                     </td>
                 </tr>

@@ -17,7 +17,7 @@ include __DIR__. '../../config/db.php';
         <div class="col-md-4">
             <div class="card p-3 shadow-sm">
                 <h5>Register Student</h5>
-                <form action="process.php" method="POST">
+                <form action="../action/process.php" method="POST">
                     <input type="text" name="student_name" class="form-control mb-2" placeholder="Full Name" required>
                     <input type="email" name="student_email" class="form-control mb-2" placeholder="Email Address" required>
                     <button type="submit" name="add_student" class="btn btn-success w-100">Register</button>
