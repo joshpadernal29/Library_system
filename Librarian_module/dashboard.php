@@ -1,5 +1,5 @@
 <?php 
-include 'db.php'; 
+include __DIR__. '../../config/db.php'; 
 
 // 1. DATA AGGREGATION (PHP Logic)
 $total_books = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM books"))['total'] ?? 0;
@@ -114,8 +114,8 @@ while($row = mysqli_fetch_assoc($line_query)) {
     </script>
 </head>
 <body class="bg-light">
-
-<?php include 'navbar.php'; ?>
+<!--NAVBAR-->
+<?php include '../includes/navbar.php'; ?>
 
 <div class="container dashboard-container pb-5">
     <div class="mb-4">

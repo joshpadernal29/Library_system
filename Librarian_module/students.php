@@ -1,4 +1,6 @@
-<?php include 'db.php'; ?>
+<?php 
+include __DIR__. '../../config/db.php'; 
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +9,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-
-<?php include 'navbar.php'; ?>
+<!--NAVBAR-->
+<?php include '../includes/navbar.php'; ?>
 
 <div class="container">
     <div class="row">

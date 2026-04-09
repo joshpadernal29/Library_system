@@ -1,5 +1,5 @@
 <?php 
-include 'db.php'; 
+include __DIR__. '../../config/db.php'; 
 
 // --- Pagination Logic ---
 $limit = 5; 
@@ -29,8 +29,8 @@ $result = mysqli_query($conn, $query);
     </style>
 </head>
 <body class="bg-light">
-
-<?php include 'navbar.php'; ?>
+<!--NAVBAR-->
+<?php include '../includes/navbar.php'; ?>
 
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
